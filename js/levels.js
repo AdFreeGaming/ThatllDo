@@ -1,0 +1,187 @@
+/* That'll do! — level data
+   Map legend (one character per tile, rows are padded with sky):
+   ' ' sky (fall!)     '.' grass          '~' river (drains when dam closes)
+   'W' pond            'H' plank bridge   '#' rock        '^' mountain
+   'T' tree            'F' fence          'G' gate        '=' button plate (opens gates)
+   '!' lever           'M' dam            'C' corn        'k' corn hiding a bone
+   'B' bush            'h' bush hiding a bone             'L' pushable log
+   '1' sheep pen       '2' pig pen        '3' cow pen     '0' pen for anyone
+   'D' dog  's' sheep  'p' pig  'c' cow   'b' golden bone 'U' upgrade
+*/
+window.LEVELS = [
+  {
+    name: 'Baa-by Steps', music: 'pastoral', gentle: true,
+    hint: 'Drag your finger and Pip will follow. Sheep trot away from her — nudge them into the blue pen!',
+    map: [
+      '  ........   ',
+      ' .......FFFF ',
+      '...s....111F ',
+      '..s.....111F ',
+      '.D..s..bFFFF ',
+      ' ..........  ',
+      '  ........   ',
+    ],
+  },
+  {
+    name: 'Mind the Edge', music: 'pastoral',
+    hint: 'Sheep are careful near the edge… unless you charge at them! Creep close and they stay calm.',
+    map: [
+      '......       ',
+      '.D.s..       ',
+      '..s...       ',
+      '...s..       ',
+      '  ...        ',
+      '  ...  b     ',
+      '  ..........F',
+      '  .......111F',
+      '  .......111F',
+      '  ......FFFFF',
+    ],
+  },
+  {
+    name: 'Corn to Be Wild', music: 'western',
+    hint: 'Corn hides things — sheep can barely see Pip in there. Trample it flat by running through.',
+    map: [
+      ' .........  ',
+      '..CCC.CCC.. ',
+      '.sCkC.CCCs. ',
+      '..CCC.CCC.. ',
+      '.....D..... ',
+      '..CCC#FFFFF ',
+      '.sCCC.1111F ',
+      '..CCb.1111F ',
+      ' .....FFFFF ',
+    ],
+  },
+  {
+    name: 'The Babbling Brook', music: 'spy', upgrade: 'bark',
+    hint: 'Rivers sweep animals away. Take the bridge slowly — and sniff out that shiny present!',
+    map: [
+      ' .....~.....  ',
+      '..s...~..FFFF ',
+      '.s....~..111F ',
+      '...D..H..111F ',
+      '.s....H..111F ',
+      '......~..FFFF ',
+      ' ..U..~.b...  ',
+    ],
+  },
+  {
+    name: 'Pig Trouble', music: 'western',
+    hint: 'Pigs are stubborn, zig-zaggy, and LOVE corn. Pink pen for pigs, blue pen for sheep.',
+    map: [
+      '  .........  ',
+      ' ..CC...CC.. ',
+      '...CC.p.CC...',
+      '.D.......p...',
+      '...........b.',
+      ' FFFF...FFFF ',
+      ' F222...111F ',
+      ' F222.s.111F ',
+      ' FFFFs..FFFF ',
+      '   .......   ',
+    ],
+  },
+  {
+    name: 'Log Jam', music: 'pastoral',
+    hint: 'No bridge? Make one! Pip can push the log — roll it into the river.',
+    map: [
+      '  ......~....  ',
+      ' ...s...~..FFF ',
+      '..s.....~..11F ',
+      '.D...L..~..11F ',
+      '..s.....~..11F ',
+      ' .......~..FFF ',
+      '  ..h...~.b..  ',
+    ],
+  },
+  {
+    name: 'Button It', music: 'spy', upgrade: 'swift',
+    hint: 'The big button opens the red gate — but only while something sits on it…',
+    map: [
+      '  ...F......  ',
+      ' ....F.....U. ',
+      '..s..F...FFFF ',
+      '.s...G...111F ',
+      '..s..G...111F ',
+      '.D...F...FFFF ',
+      ' .L.=F....b.. ',
+      '  ...F......  ',
+    ],
+  },
+  {
+    name: 'Holy Cow', music: 'western',
+    hint: 'Cows are slow and need Pip right behind them — but they plough straight through hedges!',
+    map: [
+      '   ......      ',
+      ' ..c.....B.... ',
+      '...c.....B.FFFF',
+      '.D.......B.111F',
+      '...s.....B.111F',
+      '..s......h.FFFF',
+      ' ........B..b. ',
+      '  F....F       ',
+      '  F3333F       ',
+      '  FFFFFF       ',
+    ],
+  },
+  {
+    name: 'Dam It!', music: 'scifi',
+    hint: 'Pull the lever to shut the dam and drain the river. Don\'t bump it again while anyone is crossing!',
+    map: [
+      '  ....W......  ',
+      ' .....M.FFFF.. ',
+      '..s...~.111F.. ',
+      '.D..p.~.FFFF.. ',
+      '..s...~.222F.. ',
+      ' .!...~.FFFF.. ',
+      '  ..p.~....b.  ',
+    ],
+  },
+  {
+    name: 'Three\'s a Crowd', music: 'western', upgrade: 'whistle',
+    hint: 'Everybody has their own pen: blue for sheep, pink for pigs, purple for cows.',
+    map: [
+      '   .........    ',
+      ' ..CCC...FFFFF. ',
+      '..sCkCp..F111F..',
+      '..sCCC...F111F..',
+      '.D..........p...',
+      '..c.........U...',
+      '..c..F...F...F..',
+      ' ....F333F222F. ',
+      '  ...F333F222F  ',
+      '     FFFFFFFFF  ',
+    ],
+  },
+  {
+    name: 'Moonbase Mountain', music: 'scifi',
+    hint: 'Thread the flock through the mountain pass. The yellow pen welcomes everyone.',
+    map: [
+      '  ....^^^.....  ',
+      ' .s...^^^..FFFF ',
+      '..s....^...000F ',
+      '.D..^......000F ',
+      '..p.^^...^.FFFF ',
+      ' .p.^^^..^...h. ',
+      '  ...b...^^^..  ',
+    ],
+  },
+  {
+    name: 'The Grand Roundup', music: 'epic',
+    hint: 'One last job, Pip: a dam, a log, a button, a gate — and the whole farm to tuck in.',
+    map: [
+      '   ....!.W.......   ',
+      '  ..CCC..M..FFFFF.  ',
+      ' .sCCkC..~..F111F.. ',
+      '..s......~..F111F...',
+      '.D...L...~......B...',
+      '..p......~..FFFFh...',
+      '..p......~..G222F.. ',
+      ' ..c.....~..G222F.  ',
+      '  .c..=..~..FFFFF   ',
+      '   ......~..333..   ',
+      '    .....~..333.    ',
+    ],
+  },
+];
