@@ -668,6 +668,26 @@
     }
     return m;
   }
+  // Calm animals keep a comfy gap from the drop: a soft nudge back from the island's edge, so they
+  // don't hug the rim where Pip can't get round them. A hard wall still sits closer in; panic skips both.
+  const EDGE_GAP = 0.3;
+  function edgeShy(a, dt) {
+    const ci = Math.floor(a.x), cj = Math.floor(a.z), want = a.r + EDGE_GAP;
+    let px = 0, pz = 0;
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      const c = cellAt(i, j);
+      if (c && c.ground !== 'void') continue;
+      const dx = a.x - clamp(a.x, i, i + 1), dz = a.z - clamp(a.z, j, j + 1), d = Math.hypot(dx, dz);
+      if (d >= want || d < 1e-5) continue;
+      const w = (want - d) / d; px += dx * w; pz += dz * w;
+    }
+    const p = Math.hypot(px, pz);
+    if (p < 1e-4) return; // nothing near, or squeezed evenly on a one-tile-wide strip
+    const nx = px / p, nz = pz / p, mv = Math.min(p, 2.2 * dt);
+    a.x += nx * mv; a.z += nz * mv;
+    const vn = a.vx * nx + a.vz * nz;
+    if (vn < 0) { a.vx -= vn * nx; a.vz -= vn * nz; }
+  }
   function flattenBush(c) {
     if (c.block !== 'bush') return;
     c.block = null; c.squash = 1; Sfx.play('rustle'); burst('🍃', c.i + 0.5, 0.4, c.j + 0.5, 5, 1.2);
@@ -863,7 +883,7 @@
     for (let n = 0; n < A.length; n++) {
       const a = A[n]; if (a.lost) continue;
       const o = { bush: true, trample: a.type === 'cow' };
-      if (a.panic <= 0) { o.haz = true; o.hr = a.r * 0.7; }
+      if (a.panic <= 0) { o.haz = true; o.hr = a.r * 0.7; if (!a.home) edgeShy(a, dt); }
       if (a.home) o.region = a.region;
       collide(a, a.r, o);
       const c = cellAt(Math.floor(a.x), Math.floor(a.z));
